@@ -1,6 +1,6 @@
 # AI Support Triage Automation — Portfolio Demonstrator
 
-[![Python CI](https://github.com/Slainh/Ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Slainh/Ai/actions/workflows/ci.yml)
+[![Python CI](https://github.com/Slainh/ai-support-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/Slainh/ai-support-triage/actions/workflows/ci.yml)
 
 **Skills demonstrated:** technical support workflows, Python, SQLite, input validation, regression testing, local LLM integration and technical documentation.
 
