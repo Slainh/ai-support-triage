@@ -1,5 +1,11 @@
 # AI Support Triage Automation — Portfolio Demonstrator
 
+[![Python CI](https://github.com/Slainh/Ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Slainh/Ai/actions/workflows/ci.yml)
+
+**Skills demonstrated:** technical support workflows, Python, SQLite, input validation, regression testing, local LLM integration and technical documentation.
+
+See the [test report](TEST_REPORT.md) and [troubleshooting guide](docs/TROUBLESHOOTING.md).
+
 A small, **working**, privacy-conscious support-operations automation demonstration built with Python's standard library and optionally a **local Ollama** language model. No paid API, cloud service or Python package installation is required.
 
 > **Scope and provenance:** This is an independently prepared portfolio **demonstration**, using entirely synthetic tickets. It is **not** a deployed enterprise system and has not been used by real customers or businesses. AI assistance was used in its development. It demonstrates an approach rather than claiming commercial experience.

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from support_triage.core import Ticket, rule_classify, ollama_classify, draft_reply
+from support_triage.core import Ticket, rule_classify, ollama_classify, draft_reply, _local_ollama_endpoint
 from support_triage.cli import main, load_tickets
 from support_triage.store import database, is_unchanged, save, mark_reviewed, summary
 
@@ -50,6 +50,26 @@ class TriageTest(unittest.TestCase):
     def test_reject_external_ollama_url(self):
         with self.assertRaises(ValueError):
             ollama_classify(Ticket("1","a","b"),"https://somewhere.example:443","anything")
+
+    def test_loopback_endpoint_validation(self):
+        for url in ("http://127.0.0.1:11434", "http://localhost:11434/", "http://[::1]:11434"):
+            with self.subTest(url=url):
+                self.assertTrue(_local_ollama_endpoint(url).endswith("/api/chat"))
+        for url in (
+            "http://localhost:123@evil.example",
+            "http://127.0.0.1:123/path",
+            "http://localhost:11434?x=1",
+            "http://localhost:11434#fragment",
+            "http://localhost:0",
+            "http://localhost:65536",
+            "http://localhost",
+            "http://localhost:11434\\\\evil.example",
+            "http://localhost:11434\n",
+            "https://localhost:11434",
+            "http://evil.example:11434",
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                _local_ollama_endpoint(url)
 
     def test_invalid_csv_rejected(self):
         with tempfile.TemporaryDirectory() as d:
