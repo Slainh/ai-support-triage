@@ -36,3 +36,6 @@ Observed:
 - Production concurrency, load, authentication, personal data, and recovery scenarios.
 
 This project is a portfolio **demonstrator**, not a production service.
+## Follow-up verification — 2026-12-12
+
+Python 3.14.4 on Linux: 13/13 tests passed on the QA-hardening branch before documentation and CI configuration were added. The new regression test covers explicit loopback origins and malformed or non-local URLs. The CLI test verified six synthetic records, duplicate suppression, HTML and JSONL outputs. Live model inference and hosted CI are not covered by this local result.
